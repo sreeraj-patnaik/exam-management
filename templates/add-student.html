@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student - Exam Management System</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block dashboard-sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-graduation-cap fa-2x text-white mb-2"></i>
+                        <h5 class="text-white">Exam Management</h5>
+                        <small class="text-muted" id="userInfo">Welcome, Admin</small>
+                    </div>
+                    
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html">
+                                <i class="fas fa-tachometer-alt"></i>
+                                Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="students.html">
+                                <i class="fas fa-users"></i>
+                                Students
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="add-student.html">
+                                <i class="fas fa-user-plus"></i>
+                                Add Student
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="upload-results.html">
+                                <i class="fas fa-upload"></i>
+                                Upload Results
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showComingSoon()">
+                                <i class="fas fa-chart-line"></i>
+                                Results
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showComingSoon()">
+                                <i class="fas fa-file-alt"></i>
+                                Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showComingSoon()">
+                                <i class="fas fa-cog"></i>
+                                Settings
+                            </a>
+                        </li>
+                        <li class="nav-item mt-4">
+                            <a class="nav-link text-danger" href="#" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Add New Student</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <a href="dashboard.html" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Add Student Form -->
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-user-plus me-2"></i>Student Information
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="addStudentForm">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="name" class="form-label">
+                                                <i class="fas fa-user me-1"></i>Full Name *
+                                            </label>
+                                            <input type="text" class="form-control" id="name" name="name" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="studentId" class="form-label">
+                                                <i class="fas fa-id-card me-1"></i>Student ID *
+                                            </label>
+                                            <input type="text" class="form-control" id="studentId" name="studentId" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="email" class="form-label">
+                                                <i class="fas fa-envelope me-1"></i>Email *
+                                            </label>
+                                            <input type="email" class="form-control" id="email" name="email" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="phone" class="form-label">
+                                                <i class="fas fa-phone me-1"></i>Phone Number *
+                                            </label>
+                                            <input type="tel" class="form-control" id="phone" name="phone" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="department" class="form-label">
+                                                <i class="fas fa-building me-1"></i>Department *
+                                            </label>
+                                            <select class="form-select" id="department" name="department" required>
+                                                <option value="">Select Department</option>
+                                                <option value="Computer Science">Computer Science</option>
+                                                <option value="Information Technology">Information Technology</option>
+                                                <option value="Electronics & Communication">Electronics & Communication</option>
+                                                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                                <option value="Civil Engineering">Civil Engineering</option>
+                                                <option value="Electrical Engineering">Electrical Engineering</option>
+                                                <option value="Business Administration">Business Administration</option>
+                                                <option value="Commerce">Commerce</option>
+                                                <option value="Arts">Arts</option>
+                                                <option value="Science">Science</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="year" class="form-label">
+                                                <i class="fas fa-calendar me-1"></i>Year *
+                                            </label>
+                                            <select class="form-select" id="year" name="year" required>
+                                                <option value="">Select Year</option>
+                                                <option value="1st Year">1st Year</option>
+                                                <option value="2nd Year">2nd Year</option>
+                                                <option value="3rd Year">3rd Year</option>
+                                                <option value="4th Year">4th Year</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="dateOfBirth" class="form-label">
+                                                <i class="fas fa-birthday-cake me-1"></i>Date of Birth
+                                            </label>
+                                            <input type="date" class="form-control" id="dateOfBirth" name="dateOfBirth">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="gender" class="form-label">
+                                                <i class="fas fa-venus-mars me-1"></i>Gender
+                                            </label>
+                                            <select class="form-select" id="gender" name="gender">
+                                                <option value="">Select Gender</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="address" class="form-label">
+                                            <i class="fas fa-map-marker-alt me-1"></i>Address
+                                        </label>
+                                        <textarea class="form-control" id="address" name="address" rows="3"></textarea>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="emergencyContact" class="form-label">
+                                                <i class="fas fa-phone-alt me-1"></i>Emergency Contact
+                                            </label>
+                                            <input type="tel" class="form-control" id="emergencyContact" name="emergencyContact">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="bloodGroup" class="form-label">
+                                                <i class="fas fa-tint me-1"></i>Blood Group
+                                            </label>
+                                            <select class="form-select" id="bloodGroup" name="bloodGroup">
+                                                <option value="">Select Blood Group</option>
+                                                <option value="A+">A+</option>
+                                                <option value="A-">A-</option>
+                                                <option value="B+">B+</option>
+                                                <option value="B-">B-</option>
+                                                <option value="AB+">AB+</option>
+                                                <option value="AB-">AB-</option>
+                                                <option value="O+">O+</option>
+                                                <option value="O-">O-</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="photo" class="form-label">
+                                            <i class="fas fa-camera me-1"></i>Student Photo (Optional)
+                                        </label>
+                                        <input type="file" class="form-control" id="photo" name="photo" accept="image/*">
+                                        <div class="form-text">Upload a clear photo of the student (JPG, PNG, max 5MB)</div>
+                                    </div>
+
+                                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                        <button type="button" class="btn btn-secondary me-md-2" onclick="resetForm()">
+                                            <i class="fas fa-undo me-1"></i>Reset
+                                        </button>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save me-1"></i>Add Student
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview Section -->
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-eye me-2"></i>Student Preview
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="text-center mb-3">
+                                    <div class="student-photo-preview">
+                                        <img id="photoPreview" src="../static/images/default-avatar.png" alt="Student Photo" class="student-photo">
+                                    </div>
+                                </div>
+                                <div id="studentPreview">
+                                    <p class="text-muted text-center">Fill the form to see student preview</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-bolt me-2"></i>Quick Actions
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-outline-primary" onclick="generateStudentId()">
+                                        <i class="fas fa-magic me-1"></i>Generate Student ID
+                                    </button>
+                                    <a href="students.html" class="btn btn-outline-success">
+                                        <i class="fas fa-list me-1"></i>View All Students
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../static/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!ExamSystem.checkAuth()) {
+                return;
+            }
+
+            // Update user info
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (user) {
+                document.getElementById('userInfo').textContent = `Welcome, ${user.name}`;
+            }
+
+            // Form handling
+            const form = document.getElementById('addStudentForm');
+            const photoInput = document.getElementById('photo');
+            const photoPreview = document.getElementById('photoPreview');
+
+            // Photo preview
+            photoInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        photoPreview.src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Real-time preview
+            form.addEventListener('input', function() {
+                updateStudentPreview();
+            });
+
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(form);
+                const studentData = Object.fromEntries(formData.entries());
+                
+                // Validation
+                const errors = ExamSystem.validateStudentForm(studentData);
+                if (errors.length > 0) {
+                    errors.forEach(error => {
+                        ExamSystem.showAlert(error, 'danger');
+                    });
+                    return;
+                }
+
+                // Add student
+                const student = ExamSystem.addStudent(studentData);
+                if (student) {
+                    form.reset();
+                    photoPreview.src = '../static/images/default-avatar.png';
+                    updateStudentPreview();
+                    ExamSystem.showAlert('Student added successfully!', 'success');
+                }
+            });
+        });
+
+        function updateStudentPreview() {
+            const form = document.getElementById('addStudentForm');
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+            
+            const preview = document.getElementById('studentPreview');
+            
+            if (data.name) {
+                preview.innerHTML = `
+                    <div class="mb-2">
+                        <strong>Name:</strong> ${data.name}
+                    </div>
+                    ${data.studentId ? `<div class="mb-2"><strong>ID:</strong> ${data.studentId}</div>` : ''}
+                    ${data.email ? `<div class="mb-2"><strong>Email:</strong> ${data.email}</div>` : ''}
+                    ${data.phone ? `<div class="mb-2"><strong>Phone:</strong> ${data.phone}</div>` : ''}
+                    ${data.department ? `<div class="mb-2"><strong>Department:</strong> ${data.department}</div>` : ''}
+                    ${data.year ? `<div class="mb-2"><strong>Year:</strong> ${data.year}</div>` : ''}
+                    ${data.gender ? `<div class="mb-2"><strong>Gender:</strong> ${data.gender}</div>` : ''}
+                `;
+            } else {
+                preview.innerHTML = '<p class="text-muted text-center">Fill the form to see student preview</p>';
+            }
+        }
+
+        function generateStudentId() {
+            const studentId = ExamSystem.generateStudentId();
+            document.getElementById('studentId').value = studentId;
+            updateStudentPreview();
+        }
+
+        function resetForm() {
+            document.getElementById('addStudentForm').reset();
+            document.getElementById('photoPreview').src = '../static/images/default-avatar.png';
+            updateStudentPreview();
+        }
+
+        function showComingSoon() {
+            ExamSystem.showAlert('This feature is coming soon!', 'info');
+        }
+
+        function logout() {
+            ExamSystem.logout();
+        }
+    </script>
+</body>
+</html> 

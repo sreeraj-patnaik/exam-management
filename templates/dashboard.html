@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Exam Management System</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block dashboard-sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-graduation-cap fa-2x text-white mb-2"></i>
+                        <h5 class="text-white">Exam Management</h5>
+                        <small class="text-muted" id="userInfo">Welcome, Admin</small>
+                    </div>
+                    
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="dashboard.html">
+                                <i class="fas fa-tachometer-alt"></i>
+                                Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="students.html">
+                                <i class="fas fa-users"></i>
+                                Students
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="add-student.html">
+                                <i class="fas fa-user-plus"></i>
+                                Add Student
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="upload-results.html">
+                                <i class="fas fa-upload"></i>
+                                Upload Results
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showComingSoon()">
+                                <i class="fas fa-chart-line"></i>
+                                Results
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showComingSoon()">
+                                <i class="fas fa-file-alt"></i>
+                                Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showComingSoon()">
+                                <i class="fas fa-cog"></i>
+                                Settings
+                            </a>
+                        </li>
+                        <li class="nav-item mt-4">
+                            <a class="nav-link text-danger" href="#" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Dashboard</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="exportData()">
+                                <i class="fas fa-download me-1"></i>Export
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="printDashboard()">
+                                <i class="fas fa-print me-1"></i>Print
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Content -->
+                <div id="dashboard-content">
+                    <!-- Stats Cards -->
+                    <div class="row mb-4">
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="stats-card">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h3 id="totalStudents">0</h3>
+                                        <p class="mb-0">Total Students</p>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="fas fa-users fa-2x opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="stats-card">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h3 id="totalResults">0</h3>
+                                        <p class="mb-0">Total Results</p>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="fas fa-chart-line fa-2x opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="stats-card">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h3 id="avgGPA">0.0</h3>
+                                        <p class="mb-0">Average GPA</p>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="fas fa-star fa-2x opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="stats-card">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h3 id="passRate">0%</h3>
+                                        <p class="mb-0">Pass Rate</p>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="fas fa-check-circle fa-2x opacity-75"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">
+                                        <i class="fas fa-bolt me-2"></i>Quick Actions
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <div class="col-md-3">
+                                            <a href="add-student.html" class="btn btn-primary w-100">
+                                                <i class="fas fa-user-plus me-2"></i>Add Student
+                                            </a>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <a href="upload-results.html" class="btn btn-success w-100">
+                                                <i class="fas fa-upload me-2"></i>Upload Results
+                                            </a>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <a href="students.html" class="btn btn-info w-100">
+                                                <i class="fas fa-users me-2"></i>View Students
+                                            </a>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <button class="btn btn-warning w-100" onclick="generateReport()">
+                                                <i class="fas fa-file-alt me-2"></i>Generate Report
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activities -->
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">
+                                        <i class="fas fa-clock me-2"></i>Recent Activities
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="recentActivities">
+                                        <p class="text-muted">No recent activities</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title mb-0">
+                                        <i class="fas fa-chart-pie me-2"></i>Quick Stats
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="quickStats">
+                                        <p class="text-muted">Loading stats...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../static/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!ExamSystem.checkAuth()) {
+                return;
+            }
+
+            // Update user info
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (user) {
+                document.getElementById('userInfo').textContent = `Welcome, ${user.name}`;
+            }
+
+            // Load dashboard data
+            loadDashboardData();
+        });
+
+        function loadDashboardData() {
+            const students = ExamSystem.getAllStudents();
+            const results = ExamSystem.getResults();
+            
+            // Update stats
+            document.getElementById('totalStudents').textContent = students.length;
+            document.getElementById('totalResults').textContent = results.length;
+            
+            // Calculate average GPA
+            if (results.length > 0) {
+                const avgGPA = results.reduce((sum, result) => sum + result.gpa, 0) / results.length;
+                document.getElementById('avgGPA').textContent = avgGPA.toFixed(1);
+                
+                // Calculate pass rate
+                const passCount = results.filter(r => r.gpa >= 2.0).length;
+                const passRate = ((passCount / results.length) * 100).toFixed(1);
+                document.getElementById('passRate').textContent = passRate + '%';
+            }
+            
+            // Load recent activities
+            loadRecentActivities();
+            loadQuickStats();
+        }
+
+        function loadRecentActivities() {
+            const activities = [];
+            const students = ExamSystem.getAllStudents();
+            const results = ExamSystem.getResults();
+            
+            // Add recent student additions
+            students.slice(-5).forEach(student => {
+                activities.push({
+                    type: 'student',
+                    message: `New student ${student.name} added`,
+                    date: ExamSystem.formatDate(student.createdAt)
+                });
+            });
+            
+            // Add recent results
+            results.slice(-5).forEach(result => {
+                activities.push({
+                    type: 'result',
+                    message: `Result uploaded for ${result.subject}`,
+                    date: ExamSystem.formatDate(result.createdAt)
+                });
+            });
+            
+            // Sort by date and display
+            activities.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            const container = document.getElementById('recentActivities');
+            if (activities.length === 0) {
+                container.innerHTML = '<p class="text-muted">No recent activities</p>';
+            } else {
+                container.innerHTML = activities.slice(0, 5).map(activity => `
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-${activity.type === 'student' ? 'user-plus' : 'chart-line'} text-primary me-2"></i>
+                        <div class="flex-grow-1">
+                            <small class="text-muted">${activity.message}</small>
+                            <br><small class="text-muted">${activity.date}</small>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function loadQuickStats() {
+            const students = ExamSystem.getAllStudents();
+            const results = ExamSystem.getResults();
+            
+            const stats = {
+                'Departments': new Set(students.map(s => s.department)).size,
+                'Active Students': students.filter(s => s.status === 'active').length,
+                'This Month': results.filter(r => {
+                    const resultDate = new Date(r.createdAt);
+                    const now = new Date();
+                    return resultDate.getMonth() === now.getMonth() && 
+                           resultDate.getFullYear() === now.getFullYear();
+                }).length
+            };
+            
+            const container = document.getElementById('quickStats');
+            container.innerHTML = Object.entries(stats).map(([key, value]) => `
+                <div class="d-flex justify-content-between mb-2">
+                    <span>${key}:</span>
+                    <strong>${value}</strong>
+                </div>
+            `).join('');
+        }
+
+        function showComingSoon() {
+            ExamSystem.showAlert('This feature is coming soon!', 'info');
+        }
+
+        function exportData() {
+            const students = ExamSystem.getAllStudents();
+            const results = ExamSystem.getResults();
+            
+            const data = {
+                students: students,
+                results: results,
+                exportDate: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `exam_system_data_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+            
+            ExamSystem.showAlert('Data exported successfully!', 'success');
+        }
+
+        function printDashboard() {
+            window.print();
+        }
+
+        function generateReport() {
+            const students = ExamSystem.getAllStudents();
+            const results = ExamSystem.getResults();
+            
+            if (students.length === 0 && results.length === 0) {
+                ExamSystem.showAlert('No data available to generate report', 'warning');
+                return;
+            }
+            
+            // Generate a simple report
+            const report = `
+                Exam Management System Report
+                Generated on: ${new Date().toLocaleDateString()}
+                
+                Summary:
+                - Total Students: ${students.length}
+                - Total Results: ${results.length}
+                - Average GPA: ${results.length > 0 ? (results.reduce((sum, r) => sum + r.gpa, 0) / results.length).toFixed(2) : 'N/A'}
+                
+                Department Breakdown:
+                ${Object.entries(students.reduce((acc, s) => {
+                    acc[s.department] = (acc[s.department] || 0) + 1;
+                    return acc;
+                }, {})).map(([dept, count]) => `- ${dept}: ${count} students`).join('\n')}
+            `;
+            
+            const blob = new Blob([report], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `exam_report_${new Date().toISOString().split('T')[0]}.txt`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+            
+            ExamSystem.showAlert('Report generated successfully!', 'success');
+        }
+
+        function logout() {
+            ExamSystem.logout();
+        }
+    </script>
+</body>
+</html> 
